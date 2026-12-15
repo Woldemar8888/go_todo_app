@@ -58,4 +58,7 @@ db-recreate:
 	@docker exec -i env_postgres psql -U $(POSTGRES_USER) -d postgres -c "DROP DATABASE IF EXISTS $(POSTGRES_DB) WITH (FORCE);"
 	@docker exec -i env_postgres psql -U $(POSTGRES_USER) -d postgres -c "CREATE DATABASE $(POSTGRES_DB);"
 
+app-run:
+	@go run cmd/app/main.go	
+
 
